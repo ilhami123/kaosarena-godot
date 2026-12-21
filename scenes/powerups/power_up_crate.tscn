@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/powerups/power_up_crate.gd" id="1_crate"]
+[ext_resource type="Script" path="res://scripts/powerups/crate_visual.gd" id="2_visual"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_crate"]
+radius = 0.9
+
+[node name="PowerUpCrate" type="Area3D"]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_crate")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6, 0)
+shape = SubResource("SphereShape3D_crate")
+
+[node name="Visual" type="Node3D" parent="."]
+script = ExtResource("2_visual")

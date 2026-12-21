@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PowerUpData" format=3]
+
+[ext_resource type="Script" path="res://scripts/powerups/power_up_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+id = &"shield"
+display_name = "KALKAN"
+color = Color(0.3, 0.7, 1.0, 1)
+duration = 20.0
+shield_hp = 300
+mass_mult = 5.0

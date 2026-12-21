@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="PowerUpCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/powerups/power_up_catalog.gd" id="1_cat"]
+[ext_resource type="Resource" path="res://resources/powerups/growth.tres" id="2_growth"]
+[ext_resource type="Resource" path="res://resources/powerups/super_punch.tres" id="3_super"]
+[ext_resource type="Resource" path="res://resources/powerups/shield.tres" id="4_shield"]
+
+[resource]
+script = ExtResource("1_cat")
+entries = Array[PowerUpData]([ExtResource("2_growth"), ExtResource("3_super"), ExtResource("4_shield")])

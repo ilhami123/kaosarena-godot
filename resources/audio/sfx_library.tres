@@ -1,0 +1,144 @@
+[gd_resource type="Resource" script_class="SfxLibrary" load_steps=37 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sfx_library.gd" id="1_lib"]
+[ext_resource type="Script" path="res://scripts/audio/sfx_entry.gd" id="2_entry"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/punch_swing.wav" id="3_punch"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit_light.wav" id="4_light"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit_medium.wav" id="5_medium"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/hit_heavy.wav" id="6_heavy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/knockdown.wav" id="7_knockdown"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/recovery.wav" id="8_recovery"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/grab.wav" id="9_grab"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/throw.wav" id="10_throw"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/body_thud.wav" id="11_thud"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/power_pickup.wav" id="12_power_pickup"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/shield_hit.wav" id="13_shield_hit"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/shield_break.wav" id="14_shield_break"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/power_end.wav" id="15_power_end"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/bomb_light.wav" id="16_bomb_light"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/bomb_tick.wav" id="17_bomb_tick"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/bomb_bounce.wav" id="18_bomb_bounce"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/bomb_explode.wav" id="19_bomb_explode"]
+
+[sub_resource type="Resource" id="SfxEntry_punch"]
+script = ExtResource("2_entry")
+id = &"punch_swing"
+stream = ExtResource("3_punch")
+volume_db = -8.0
+pitch_variation = 0.12
+
+[sub_resource type="Resource" id="SfxEntry_light"]
+script = ExtResource("2_entry")
+id = &"hit_light"
+stream = ExtResource("4_light")
+volume_db = -3.0
+pitch_variation = 0.08
+
+[sub_resource type="Resource" id="SfxEntry_medium"]
+script = ExtResource("2_entry")
+id = &"hit_medium"
+stream = ExtResource("5_medium")
+volume_db = 0.0
+pitch_variation = 0.08
+
+[sub_resource type="Resource" id="SfxEntry_heavy"]
+script = ExtResource("2_entry")
+id = &"hit_heavy"
+stream = ExtResource("6_heavy")
+volume_db = 3.0
+pitch_variation = 0.05
+
+[sub_resource type="Resource" id="SfxEntry_knockdown"]
+script = ExtResource("2_entry")
+id = &"knockdown"
+stream = ExtResource("7_knockdown")
+volume_db = 0.0
+pitch_variation = 0.06
+
+[sub_resource type="Resource" id="SfxEntry_recovery"]
+script = ExtResource("2_entry")
+id = &"recovery"
+stream = ExtResource("8_recovery")
+volume_db = -6.0
+pitch_variation = 0.1
+
+[sub_resource type="Resource" id="SfxEntry_grab"]
+script = ExtResource("2_entry")
+id = &"grab"
+stream = ExtResource("9_grab")
+volume_db = -4.0
+pitch_variation = 0.08
+
+[sub_resource type="Resource" id="SfxEntry_throw"]
+script = ExtResource("2_entry")
+id = &"throw"
+stream = ExtResource("10_throw")
+volume_db = -2.0
+pitch_variation = 0.08
+
+[sub_resource type="Resource" id="SfxEntry_thud"]
+script = ExtResource("2_entry")
+id = &"body_thud"
+stream = ExtResource("11_thud")
+volume_db = 0.0
+pitch_variation = 0.1
+
+[sub_resource type="Resource" id="SfxEntry_power_pickup"]
+script = ExtResource("2_entry")
+id = &"power_pickup"
+stream = ExtResource("12_power_pickup")
+volume_db = -3.0
+pitch_variation = 0.05
+
+[sub_resource type="Resource" id="SfxEntry_shield_hit"]
+script = ExtResource("2_entry")
+id = &"shield_hit"
+stream = ExtResource("13_shield_hit")
+volume_db = -2.0
+pitch_variation = 0.1
+
+[sub_resource type="Resource" id="SfxEntry_shield_break"]
+script = ExtResource("2_entry")
+id = &"shield_break"
+stream = ExtResource("14_shield_break")
+volume_db = 0.0
+pitch_variation = 0.08
+
+[sub_resource type="Resource" id="SfxEntry_power_end"]
+script = ExtResource("2_entry")
+id = &"power_end"
+stream = ExtResource("15_power_end")
+volume_db = -4.0
+pitch_variation = 0.05
+
+[sub_resource type="Resource" id="SfxEntry_bomb_light"]
+script = ExtResource("2_entry")
+id = &"bomb_light"
+stream = ExtResource("16_bomb_light")
+volume_db = -10.0
+pitch_variation = 0.06
+
+[sub_resource type="Resource" id="SfxEntry_bomb_tick"]
+script = ExtResource("2_entry")
+id = &"bomb_tick"
+stream = ExtResource("17_bomb_tick")
+volume_db = -8.0
+pitch_variation = 0.06
+
+[sub_resource type="Resource" id="SfxEntry_bomb_bounce"]
+script = ExtResource("2_entry")
+id = &"bomb_bounce"
+stream = ExtResource("18_bomb_bounce")
+volume_db = -6.0
+pitch_variation = 0.06
+
+[sub_resource type="Resource" id="SfxEntry_bomb_explode"]
+script = ExtResource("2_entry")
+id = &"bomb_explode"
+stream = ExtResource("19_bomb_explode")
+volume_db = 3.0
+pitch_variation = 0.06
+
+[resource]
+script = ExtResource("1_lib")
+entries = Array[ExtResource("2_entry")]([SubResource("SfxEntry_punch"), SubResource("SfxEntry_light"), SubResource("SfxEntry_medium"), SubResource("SfxEntry_heavy"), SubResource("SfxEntry_knockdown"), SubResource("SfxEntry_recovery"), SubResource("SfxEntry_grab"), SubResource("SfxEntry_throw"), SubResource("SfxEntry_thud"), SubResource("SfxEntry_power_pickup"), SubResource("SfxEntry_shield_hit"), SubResource("SfxEntry_shield_break"), SubResource("SfxEntry_power_end"), SubResource("SfxEntry_bomb_light"), SubResource("SfxEntry_bomb_tick"), SubResource("SfxEntry_bomb_bounce"), SubResource("SfxEntry_bomb_explode")])

@@ -1,0 +1,56 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/vfx/one_shot_vfx.gd" id="1_vfx"]
+
+[sub_resource type="Gradient" id="Gradient_pickup"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_pickup"]
+gradient = SubResource("Gradient_pickup")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pickup"]
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 1.5
+initial_velocity_max = 3.5
+gravity = Vector3(0, -2.0, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.8
+scale_max = 1.4
+color_ramp = SubResource("GradientTexture1D_pickup")
+
+[sub_resource type="Gradient" id="Gradient_dot"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dot"]
+gradient = SubResource("Gradient_dot")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pickup"]
+albedo_texture = SubResource("GradientTexture2D_dot")
+shading_mode = 0
+transparency = 1
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+billboard_keep_scale = true
+
+[sub_resource type="QuadMesh" id="QuadMesh_pickup"]
+material = SubResource("StandardMaterial3D_pickup")
+size = Vector2(0.14, 0.14)
+
+[node name="PowerPickupVfx" type="GPUParticles3D"]
+emitting = false
+amount = 28
+lifetime = 0.6
+explosiveness = 1.0
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_pickup")
+draw_pass_1 = SubResource("QuadMesh_pickup")
+script = ExtResource("1_vfx")

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="CharacterCatalog" format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/character_catalog.gd" id="1_cat"]
+[ext_resource type="Script" path="res://scripts/characters/character_skin.gd" id="2_skin"]
+[ext_resource type="PackedScene" path="res://assets/art/characters/kaos_brawler.glb" id="3_brawler"]
+[ext_resource type="PackedScene" path="res://assets/art/characters/kaos_fedora.glb" id="4_fedora"]
+[ext_resource type="PackedScene" path="res://assets/art/characters/kaos_penguen.glb" id="5_penguen"]
+[ext_resource type="PackedScene" path="res://assets/art/characters/kaos_tilki.glb" id="6_tilki"]
+
+[sub_resource type="Resource" id="Skin_brawler"]
+script = ExtResource("2_skin")
+id = &"brawler"
+display_name = "Kaos Brawler"
+model = ExtResource("3_brawler")
+
+[sub_resource type="Resource" id="Skin_fedora"]
+script = ExtResource("2_skin")
+id = &"fedora"
+display_name = "Kaos Fötr"
+model = ExtResource("4_fedora")
+
+[sub_resource type="Resource" id="Skin_penguen"]
+script = ExtResource("2_skin")
+id = &"penguen"
+display_name = "Kaos Penguen"
+model = ExtResource("5_penguen")
+
+[sub_resource type="Resource" id="Skin_tilki"]
+script = ExtResource("2_skin")
+id = &"tilki"
+display_name = "Kaos Tilki"
+model = ExtResource("6_tilki")
+arm_drop_deg = 24.0
+
+[resource]
+script = ExtResource("1_cat")
+skins = Array[CharacterSkin]([SubResource("Skin_brawler"), SubResource("Skin_fedora"), SubResource("Skin_penguen"), SubResource("Skin_tilki")])

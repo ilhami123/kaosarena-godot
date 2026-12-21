@@ -1,0 +1,186 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Resource" path="res://resources/characters/default_player_stats.tres" id="2_stats"]
+[ext_resource type="Script" path="res://scripts/player/player_input.gd" id="3_input"]
+[ext_resource type="Script" path="res://scripts/player/player_movement.gd" id="4_movement"]
+[ext_resource type="Script" path="res://scripts/player/player_visuals.gd" id="5_visuals"]
+[ext_resource type="PackedScene" path="res://assets/art/characters/kaos_brawler.glb" id="6_model"]
+[ext_resource type="Script" path="res://scripts/health/health_system.gd" id="7_health"]
+[ext_resource type="Script" path="res://scripts/combat/player_combat.gd" id="8_combat"]
+[ext_resource type="Script" path="res://scripts/player/player_animation.gd" id="9_anim"]
+[ext_resource type="Script" path="res://scripts/player/player_locomotion.gd" id="10_loco"]
+[ext_resource type="Script" path="res://scripts/player/player_ragdoll.gd" id="11_ragdoll"]
+[ext_resource type="Script" path="res://scripts/player/player_audio.gd" id="20_audio"]
+[ext_resource type="Script" path="res://scripts/combat/player_grab.gd" id="22_grab"]
+[ext_resource type="Script" path="res://scripts/player/player_vfx.gd" id="21_vfx"]
+[ext_resource type="Script" path="res://scripts/combat/player_fists.gd" id="23_fists"]
+[ext_resource type="Script" path="res://scripts/powerups/player_power_ups.gd" id="24_powerups"]
+[ext_resource type="Script" path="res://scripts/vfx/player_power_up_vfx.gd" id="25_powervfx"]
+[ext_resource type="Script" path="res://scripts/bombs/player_bombs.gd" id="26_bombs"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:is_alive")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:color_index")
+properties/4/spawn = true
+properties/4/replication_mode = 0
+properties/5/path = NodePath("PlayerCombat:punch_seq")
+properties/5/spawn = true
+properties/5/replication_mode = 2
+properties/6/path = NodePath("HealthSystem:health")
+properties/6/spawn = true
+properties/6/replication_mode = 2
+properties/7/path = NodePath("PlayerCombat:hit_tier")
+properties/7/spawn = true
+properties/7/replication_mode = 2
+properties/8/path = NodePath("PlayerCombat:hit_dir")
+properties/8/spawn = true
+properties/8/replication_mode = 2
+properties/9/path = NodePath("PlayerCombat:hit_seq")
+properties/9/spawn = true
+properties/9/replication_mode = 2
+properties/10/path = NodePath(".:knockdown_impulse")
+properties/10/spawn = true
+properties/10/replication_mode = 2
+properties/11/path = NodePath(".:knockdown_spin")
+properties/11/spawn = true
+properties/11/replication_mode = 2
+properties/12/path = NodePath(".:knockdown_seq")
+properties/12/spawn = true
+properties/12/replication_mode = 2
+properties/13/path = NodePath(".:is_knocked_down")
+properties/13/spawn = true
+properties/13/replication_mode = 2
+properties/14/path = NodePath("PlayerGrab:held_peer_id")
+properties/14/spawn = true
+properties/14/replication_mode = 2
+properties/15/path = NodePath("PlayerGrab:held_by_peer_id")
+properties/15/spawn = true
+properties/15/replication_mode = 2
+properties/16/path = NodePath("PlayerGrab:reach_seq")
+properties/16/spawn = true
+properties/16/replication_mode = 2
+properties/17/path = NodePath("PlayerPowerUps:active_index")
+properties/17/spawn = true
+properties/17/replication_mode = 2
+properties/18/path = NodePath("PlayerPowerUps:shield")
+properties/18/spawn = true
+properties/18/replication_mode = 2
+properties/19/path = NodePath("PlayerPowerUps:break_seq")
+properties/19/spawn = true
+properties/19/replication_mode = 2
+properties/20/path = NodePath("PlayerPowerUps:pickup_seq")
+properties/20/spawn = true
+properties/20/replication_mode = 2
+properties/21/path = NodePath(".:skin_index")
+properties/21/spawn = true
+properties/21/replication_mode = 0
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_2"]
+properties/0/path = NodePath(".:move_vector")
+properties/0/spawn = false
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:is_sprinting")
+properties/1/spawn = false
+properties/1/replication_mode = 1
+
+[node name="Player" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_player")
+stats = ExtResource("2_stats")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+script = ExtResource("5_visuals")
+
+[node name="Model" parent="VisualRoot" instance=ExtResource("6_model")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="LocalMarker" type="Label3D" parent="VisualRoot"]
+position = Vector3(0, 2.65, 0)
+billboard = 1
+no_depth_test = true
+fixed_size = false
+modulate = Color(1, 0.85, 0.2, 1)
+outline_modulate = Color(0, 0, 0, 1)
+text = "SEN"
+font_size = 128
+outline_size = 16
+visible = false
+
+[node name="PlayerLocomotion" type="Node" parent="VisualRoot"]
+script = ExtResource("10_loco")
+skeleton_path = NodePath("../Model/KaosBrawler/Skeleton3D")
+model_path = NodePath("../Model")
+
+[node name="PlayerAnimation" type="Node" parent="VisualRoot"]
+script = ExtResource("9_anim")
+process_priority = 1
+skeleton_path = NodePath("../Model/KaosBrawler/Skeleton3D")
+
+[node name="PlayerRagdoll" type="Node" parent="VisualRoot"]
+script = ExtResource("11_ragdoll")
+skeleton_path = NodePath("../Model/KaosBrawler/Skeleton3D")
+
+[node name="PowerUpVfx" type="Node" parent="VisualRoot"]
+script = ExtResource("25_powervfx")
+skeleton_path = NodePath("../Model/KaosBrawler/Skeleton3D")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_interval = 0.033
+replication_config = SubResource("SceneReplicationConfig_1")
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("3_input")
+
+[node name="InputSynchronizer" type="MultiplayerSynchronizer" parent="PlayerInput"]
+root_path = NodePath("..")
+replication_interval = 0.016
+replication_config = SubResource("SceneReplicationConfig_2")
+
+[node name="PlayerMovement" type="Node" parent="."]
+script = ExtResource("4_movement")
+
+[node name="HealthSystem" type="Node" parent="."]
+script = ExtResource("7_health")
+
+[node name="PlayerCombat" type="Node" parent="."]
+script = ExtResource("8_combat")
+
+[node name="PlayerFists" type="Node" parent="."]
+script = ExtResource("23_fists")
+
+[node name="PlayerGrab" type="Node" parent="."]
+script = ExtResource("22_grab")
+
+[node name="PlayerAudio" type="Node" parent="."]
+script = ExtResource("20_audio")
+
+[node name="PlayerVfx" type="Node" parent="."]
+script = ExtResource("21_vfx")
+
+[node name="PlayerPowerUps" type="Node" parent="."]
+script = ExtResource("24_powerups")
+
+[node name="PlayerBombs" type="Node" parent="."]
+script = ExtResource("26_bombs")

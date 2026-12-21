@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="PlayerStats" format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+walk_speed = 6.0
+sprint_speed = 9.5
+acceleration = 17.0
+deceleration = 14.0
+jump_force = 8.0
+mass = 1.0
+gravity_multiplier = 2.0
+max_fall_speed = 50.0
+air_control = 0.5
+turn_speed = 12.0
+external_damping = 6.0
+external_air_damping = 1.5
+max_health = 1000
+punch_min_speed = 6.0
+punch_damage_per_speed = 12.0
+punch_knockback_per_speed = 0.55
+punch_medium_speed = 14.0
+punch_heavy_speed = 21.0
+fist_gain = 22.0
+punch_reach = 0.95
+fist_armed_time = 0.2
+punch_damage = 8
+punch_cooldown = 0.35
+punch_knockback = 8.0
+punch_windup = 0.08
+punch_active = 0.1
+punch_recovery = 0.2
+hitbox_from = Vector3(0.52, 0.9, -0.1)
+hitbox_to = Vector3(0.0, 0.75, -0.88)
+hitbox_radius = 0.34
+knockback_lift = 3.0
+knockback_health_thresholds = PackedInt32Array(70, 40, 15)
+knockback_multipliers = PackedFloat32Array(1, 1, 1, 1)
+reaction_medium_below = 40
+stagger_hits = 3
+stagger_window = 1.5
+hit_stun_medium = 0.25
+hit_stun_heavy = 0.5
+knockdown_min = 1.6
+knockdown_max = 2.6
+knockdown_damping = 2.0
+strong_knockback_mult = 2.2
+strong_lift_mult = 1.8
+momentum_knockback_bonus = 1.0
+momentum_damage_bonus = 6
+momentum_heavy_ratio = 0.75
+knockdown_full_speed = 20.0
+getup_invulnerable = 1.0
+ragdoll_impulse_scale = 0.45
+ragdoll_lift = 2.0
+death_hide_delay = 1.0
+spin_fall_angle = 12.6
+spin_decay = 3.5
+spin_fall_push = 7.0
+spin_fall_lift = 2.5
+spin_fall_ragdoll_spin = 9.0
+grab_reach = 0.9
+grab_radius = 0.45
+grab_height = 1.0
+grab_attempt_time = 0.25
+hold_offset = Vector3(0, 2.2, 0)

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="row"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.08)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[node name="PlayerLobbyItem" type="PanelContainer"]
+theme_override_styles/panel = SubResource("row")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Swatch" type="ColorRect" parent="Row"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="NameLabel" type="Label" parent="Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "Oyuncu"
+
+[node name="SkinLabel" type="Label" parent="Row"]
+layout_mode = 2
+modulate = Color(1, 1, 1, 0.75)
+theme_override_font_sizes/font_size = 26
+text = "Kaos Brawler"
+
+[node name="ReadyLabel" type="Label" parent="Row"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Bekliyor"
+horizontal_alignment = 2

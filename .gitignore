@@ -1,0 +1,4 @@
+# Godot 4 cache
+.godot/
+# Godot 4.x imported-file and translation artifacts
+*.translation

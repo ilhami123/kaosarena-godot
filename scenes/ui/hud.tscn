@@ -1,0 +1,168 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_ui.gd" id="1_hud"]
+[ext_resource type="Script" path="res://scripts/ui/player_health_bars.gd" id="2_bars"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_bg"]
+bg_color = Color(0.08, 0.08, 0.1, 0.75)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hp_fill"]
+bg_color = Color(0.3, 0.85, 0.35, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_power_fill"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="LabelSettings" id="LabelSettings_alive"]
+font_size = 28
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_status"]
+font_size = 30
+outline_size = 8
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_local"]
+font_size = 24
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_power"]
+font_size = 26
+outline_size = 7
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Hud" type="CanvasLayer"]
+layer = 0
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HealthBars" type="Control" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_bars")
+
+[node name="AliveLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 424.0
+offset_bottom = 56.0
+mouse_filter = 2
+text = "Hayatta: 0 / 0"
+label_settings = SubResource("LabelSettings_alive")
+
+[node name="StatusLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_top = 16.0
+offset_right = 320.0
+offset_bottom = 56.0
+mouse_filter = 2
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_status")
+
+[node name="BottomLeft" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -132.0
+offset_right = 384.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="LocalLabel" type="Label" parent="Root/BottomLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "İzleyici"
+label_settings = SubResource("LabelSettings_local")
+
+[node name="BombLabel" type="Label" parent="Root/BottomLeft"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "Bomba"
+label_settings = SubResource("LabelSettings_local")
+
+[node name="HealthBar" type="ProgressBar" parent="Root/BottomLeft"]
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hp_fill")
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 22)
+layout_mode = 2
+mouse_filter = 2
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="PowerBox" type="VBoxContainer" parent="Root"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -112.0
+offset_right = 180.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+alignment = 2
+theme_override_constants/separation = 6
+
+[node name="PowerLabel" type="Label" parent="Root/PowerBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+text = "KALKAN"
+label_settings = SubResource("LabelSettings_power")
+
+[node name="PowerBar" type="ProgressBar" parent="Root/PowerBox"]
+theme_override_styles/background = SubResource("StyleBoxFlat_hp_bg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_power_fill")
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 14)
+layout_mode = 2
+mouse_filter = 2
+max_value = 20.0
+value = 20.0
+show_percentage = false
